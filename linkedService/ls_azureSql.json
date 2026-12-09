@@ -1,0 +1,23 @@
+{
+	"name": "ls_azureSql",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "caresyncdbserver.database.windows.net",
+			"database": "caresync_db",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "admadm",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "ls_azureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "azuresql"
+			}
+		}
+	}
+}
