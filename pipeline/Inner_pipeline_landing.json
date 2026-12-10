@@ -80,6 +80,10 @@
 						"table_name": {
 							"value": "@activity('TableDetails').output.firstRow.source_table_name",
 							"type": "Expression"
+						},
+						"source_file_format": {
+							"value": "@coalesce(activity('TableDetails').output.firstRow.source_file_format, '')",
+							"type": "Expression"
 						}
 					}
 				},
@@ -282,21 +286,21 @@
 											"type": "BinarySource",
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
-												"recursive": true
+												"recursive": true,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark')",
+													"type": "Expression"
+												},
+												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
 												"type": "BinaryReadSettings"
 											}
 										},
 										"sink": {
-											"type": "DelimitedTextSink",
+											"type": "BinarySink",
 											"storeSettings": {
 												"type": "AzureBlobFSWriteSettings"
-											},
-											"formatSettings": {
-												"type": "DelimitedTextWriteSettings",
-												"quoteAllText": true,
-												"fileExtension": ".txt"
 											}
 										},
 										"enableStaging": false
@@ -304,13 +308,27 @@
 									"inputs": [
 										{
 											"referenceName": "ds_binary",
-											"type": "DatasetReference"
+											"type": "DatasetReference",
+											"parameters": {
+												"container": "source",
+												"folder": {
+													"value": "@activity('TableDetails').output.firstRow.source_path",
+													"type": "Expression"
+												}
+											}
 										}
 									],
 									"outputs": [
 										{
-											"referenceName": "ds_csv",
-											"type": "DatasetReference"
+											"referenceName": "ds_binary",
+											"type": "DatasetReference",
+											"parameters": {
+												"container": "landing",
+												"folder": {
+													"value": "@concat(activity('TableDetails').output.firstRow.source_system,activity('TableDetails').output.firstRow.source_table,variables('latest_timestamp'))",
+													"type": "Expression"
+												}
+											}
 										}
 									]
 								}
