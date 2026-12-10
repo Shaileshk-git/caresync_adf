@@ -265,9 +265,13 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"on": {
+						"value": "@activity('TableDetails').output.firstRow.source_system",
+						"type": "Expression"
+					},
 					"cases": [
 						{
-							"value": "adls",
+							"value": "adls_csv",
 							"activities": [
 								{
 									"name": "CopyData_adls",
@@ -325,7 +329,7 @@
 											"parameters": {
 												"container": "landing",
 												"folder": {
-													"value": "@concat(activity('TableDetails').output.firstRow.source_system,activity('TableDetails').output.firstRow.source_table,variables('latest_timestamp'))",
+													"value": "@concat(activity('TableDetails').output.firstRow.source_system,'/',activity('TableDetails').output.firstRow.source_table_name,'/',variables('latest_timestamp'))",
 													"type": "Expression"
 												}
 											}
